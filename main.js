@@ -35,9 +35,34 @@ function dismissAgeGate() {
     setTimeout(() => {
       gate.style.display = 'none';
       document.body.style.overflow = '';
+      showNewYearPopup();
     }, 800);
   }
   sessionStorage.setItem('ageVerified', 'true');
+}
+
+// NEW YEAR POPUP (home page only, shown once per session after entering)
+function showNewYearPopup() {
+  const popup = document.getElementById('ny-popup');
+  if (!popup || sessionStorage.getItem('nyPopupShown')) return;
+  sessionStorage.setItem('nyPopupShown', 'true');
+
+  const close = () => {
+    popup.classList.remove('show');
+    document.body.style.overflow = '';
+    setTimeout(() => { popup.style.display = 'none'; }, 500);
+  };
+
+  popup.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+  requestAnimationFrame(() => popup.classList.add('show'));
+
+  document.getElementById('ny-close')?.addEventListener('click', close);
+  document.getElementById('ny-enter')?.addEventListener('click', close);
+  popup.addEventListener('click', (e) => { if (e.target === popup) close(); });
+  document.addEventListener('keydown', function onKey(e) {
+    if (e.key === 'Escape') { close(); document.removeEventListener('keydown', onKey); }
+  });
 }
 
 function denyEntry() {
@@ -54,6 +79,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
   if (sessionStorage.getItem('ageVerified')) {
     gate.style.display = 'none';
+    setTimeout(showNewYearPopup, 600);
   } else {
     document.body.style.overflow = 'hidden';
   }

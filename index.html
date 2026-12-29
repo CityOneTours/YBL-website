@@ -2034,6 +2034,151 @@
                 grid-template-columns: 1fr;
             }
         }
+        /* ===== NEW YEAR POPUP ===== */
+        .ny-popup {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(5, 3, 1, 0.78);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        .ny-popup.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .ny-card {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            padding: 48px 36px 38px;
+            text-align: center;
+            background: radial-gradient(circle at top, #2a1c10 0%, var(--dark-2) 60%, var(--dark) 100%);
+            border: 1px solid rgba(247, 148, 29, 0.45);
+            border-radius: 18px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(247, 148, 29, 0.15);
+            overflow: hidden;
+            transform: translateY(24px) scale(0.96);
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .ny-popup.show .ny-card {
+            transform: translateY(0) scale(1);
+        }
+        .ny-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(circle, var(--gold-light) 1.5px, transparent 2px),
+                radial-gradient(circle, var(--gold) 1px, transparent 1.5px),
+                radial-gradient(circle, #fff 1px, transparent 1.5px);
+            background-size: 90px 90px, 60px 60px, 120px 120px;
+            background-position: 0 0, 30px 40px, 15px 60px;
+            opacity: 0.35;
+            pointer-events: none;
+            animation: nyTwinkle 4s ease-in-out infinite alternate;
+        }
+        @keyframes nyTwinkle {
+            from { opacity: 0.2; }
+            to { opacity: 0.5; }
+        }
+        .ny-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(232, 201, 106, 0.4);
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--gold-light);
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+            z-index: 2;
+        }
+        .ny-close:hover {
+            background: var(--crimson);
+            transform: rotate(90deg);
+        }
+        .ny-eyebrow {
+            position: relative;
+            font-family: var(--font-body);
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 14px;
+        }
+        .ny-year {
+            position: relative;
+            font-family: var(--font-display);
+            font-size: clamp(88px, 22vw, 124px);
+            line-height: 0.95;
+            letter-spacing: 4px;
+            background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 55%, var(--crimson-light) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 18px rgba(247, 148, 29, 0.35));
+        }
+        .ny-title {
+            position: relative;
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 26px;
+            color: var(--cream);
+            margin: 6px 0 12px;
+        }
+        .ny-text {
+            position: relative;
+            font-family: var(--font-elegant);
+            font-size: 18px;
+            line-height: 1.5;
+            color: var(--text-light);
+            margin-bottom: 28px;
+        }
+        .ny-btn {
+            position: relative;
+            display: inline-block;
+            padding: 14px 40px;
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--dark);
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(247, 148, 29, 0.35);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .ny-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 40px rgba(247, 148, 29, 0.5);
+        }
+        .ny-footer {
+            position: relative;
+            margin-top: 18px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+        @media (max-width: 480px) {
+            .ny-card { padding: 42px 22px 30px; }
+            .ny-title { font-size: 22px; }
+            .ny-text { font-size: 16px; }
+        }
     </style>
 </head>
 
@@ -2478,6 +2623,19 @@
             </div>
         </div>
     </footer>
+
+    <!-- NEW YEAR POPUP -->
+    <div class="ny-popup" id="ny-popup" role="dialog" aria-modal="true" aria-labelledby="ny-title">
+        <div class="ny-card">
+            <button class="ny-close" id="ny-close" aria-label="Close">&times;</button>
+            <div class="ny-eyebrow">✦ YUTI BREWERIIES Ltd ✦</div>
+            <div class="ny-year">2027</div>
+            <h2 class="ny-title" id="ny-title">Happy New Year!</h2>
+            <p class="ny-text">Here's to new beginnings, great company and good times ahead. Thank you for being part of our story.</p>
+            <button class="ny-btn" id="ny-enter">Cheers 🥂</button>
+            <div class="ny-footer">🍺 Please Drink Responsibly. 18+ Only.</div>
+        </div>
+    </div>
 
     <script src="main.js"></script>
 </body>
